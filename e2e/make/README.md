@@ -30,9 +30,10 @@ docker run --rm --init --platform linux/amd64 --network none --user nobody \
   phmake-make-build sh /usr/local/bin/run-gnu-make-tests variables/flavors
 ```
 
-Failures produce a nonzero exit status. Full GNU make compatibility is not yet
-implemented. Use `--user nobody` so permission tests run, and `--init` to reap
-orphaned processes. Do not add `-keep`: cases rely on upstream cleanup.
+Failures produce a nonzero exit status. CI runs the full suite against phmake
+and requires it to pass. Use `--user nobody` so permission tests run, and
+`--init` to reap orphaned processes. Do not add `-keep`: cases rely on upstream
+cleanup.
 
 To save the failed categories’ generated Makefiles, logs, expected output, and diffs:
 
