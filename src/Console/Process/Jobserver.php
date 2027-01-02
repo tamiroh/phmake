@@ -70,7 +70,8 @@ final class Jobserver implements JobSlots
                 $output->prefix,
             );
         }
-        if ($options->jobs <= 1) {
+        $tokens = $options->jobs - 1;
+        if ($tokens <= 0) {
             $options->auth = null;
             return;
         }
@@ -91,10 +92,7 @@ final class Jobserver implements JobSlots
         } else {
             $this->fifo($output);
         }
-        if (
-            $this->writer === null
-            || fwrite($this->writer, str_repeat('+', $options->jobs - 1)) !== ($options->jobs - 1)
-        ) {
+        if (!is_resource($this->writer) || fwrite($this->writer, str_repeat('+', $tokens)) !== $tokens) {
             throw new MakefileErrorException('Cannot initialize jobserver tokens');
         }
     }
